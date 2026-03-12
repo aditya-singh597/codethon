@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="background-orb orb-a"></div>
+  <div class="background-orb orb-b"></div>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Paroxysmal AF Monitoring</p>
+        <h1>PAF Endpoint Lab</h1>
+        <p class="hero-copy">
+          Launch training and evaluation jobs, inspect dataset health, and track logs from the browser.
+        </p>
+      </div>
+      <div class="status-panel">
+        <span class="status-chip" id="runtime-chip">Checking runtime...</span>
+        <div class="status-lines" id="runtime-details"></div>
+      </div>
+    </section>
+
+    <section class="grid stats-grid" id="stats-grid">
+      <article class="card stat-card">
+        <span class="stat-label">Records</span>
+        <strong class="stat-value" id="stat-records">-</strong>
+      </article>
+      <article class="card stat-card">
+        <span class="stat-label">Patients</span>
+        <strong class="stat-value" id="stat-patients">-</strong>
+      </article>
+      <article class="card stat-card">
+        <span class="stat-label">Episodes</span>
+        <strong class="stat-value" id="stat-episodes">-</strong>
+      </article>
+      <article class="card stat-card">
+        <span class="stat-label">Median Length</span>
+        <strong class="stat-value" id="stat-length">-</strong>
+      </article>
+    </section>
+
+    <section class="grid control-grid">
+      <article class="card">
+        <div class="card-head">
+          <h2>Train Model</h2>
+          <p>Kick off a new run from the local dataset.</p>
+        </div>
+        <form id="train-form" class="form-grid">
+          <label>
+            <span>Run Name</span>
+            <input type="text" name="run_name" value="web_run" required>
+          </label>
+          <label>
+            <span>Profile</span>
+            <select name="profile">
+              <option value="high_accuracy" selected>High Accuracy</option>
+              <option value="balanced">Balanced</option>
+              <option value="fast">Fast</option>
+            </select>
+          </label>
+          <label>
+            <span>Epochs</span>
+            <input type="number" name="epochs" value="20" min="1" max="200">
+          </label>
+          <label>
+            <span>Batch Size</span>
+            <input type="number" name="batch_size" value="16" min="1" max="128">
+          </label>
+          <label>
+            <span>Device</span>
+            <select name="device">
+              <option value="auto" selected>Auto</option>
+              <option value="cuda">CUDA</option>
+              <option value="cpu">CPU</option>
+            </select>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" name="compile_model" checked>
+            <span>Use torch.compile when supported</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" name="no_filter">
+            <span>Skip bandpass filter</span>
+          </label>
+          <button type="submit" class="primary-button">Start Training</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Evaluate Checkpoint</h2>
+          <p>Run the saved checkpoint against a selected split.</p>
+        </div>
+        <form id="eval-form" class="form-grid">
+          <label class="full-span">
+            <span>Checkpoint</span>
+            <select name="checkpoint" id="checkpoint-select"></select>
+          </label>
+          <label>
+            <span>Split</span>
+            <select name="split">
+              <option value="test" selected>Test</option>
+              <option value="val">Validation</option>
+              <option value="train">Train</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+          <button type="submit" class="secondary-button">Run Evaluation</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="grid lower-grid">
+      <article class="card">
+        <div class="card-head">
+          <h2>Class Balance</h2>
+          <p>Snapshot of the local dataset composition.</p>
+        </div>
+        <div id="class-balance" class="balance-list"></div>
+      </article>
+
+      <article class="card job-card">
+        <div class="card-head">
+          <h2>Jobs</h2>
+          <p>Live process status and log tails.</p>
+        </div>
+        <div id="jobs-list" class="job-list"></div>
+      </article>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
